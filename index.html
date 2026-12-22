@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#260b43">
+<meta name="description" content="هدية سنة جديدة مليئة بالذكريات الجميلة">
+<title>هدية السنة الجديدة 2027 ✨</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at top, #57247d, transparent 55%),
+    linear-gradient(145deg, #160523, #260b43, #10051c);
+  overflow-x: hidden;
+}
+
+.container {
+  width: min(92%, 650px);
+  margin: auto;
+  padding: 35px 0;
+}
+
+.card {
+  background: #ffffff0d;
+  border: 1px solid #ffd77a55;
+  border-radius: 25px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: 0 15px 50px #0005;
+  backdrop-filter: blur(12px);
+}
+
+h1, h2 {
+  color: #ffd77a;
+  margin-bottom: 18px;
+}
+
+p {
+  line-height: 2;
+  color: #f4eafa;
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 20px 0 12px;
+  border: 1px solid #d9b46b;
+  border-radius: 12px;
+  background: #ffffff12;
+  color: white;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+  font-family: Tahoma, Arial, sans-serif;
+  resize: none;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #cbb9d9;
+}
+
+button {
+  border: none;
+  padding: 13px 25px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffe5a1, #c99a43);
+  color: #321344;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px #d9a94d55;
+}
+
+#error {
+  color: #ff9999;
+  min-height: 25px;
+}
+
+#mainContent {
+  display: none;
+}
+
+.section {
+  margin-top: 25px;
+}
+
+.user-name {
+  color: #ffd77a;
+  font-weight: bold;
+}
+
+.share-btn {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #25D366;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  transition: .3s;
+}
+
+.share-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px #25d36655;
+}
+
+.copy-btn {
+  background: #ffffff1a;
+  border: 1px solid #ffd77a55;
+  color: #ffd77a;
+  width: 100%;
+  margin-top: 10px;
+}
+
+#copyMsg {
+  color: #a5ffbe;
+  font-size: 14px;
+  min-height: 20px;
+  margin-top: 8px;
+}
+
+.wish-result {
+  display: none;
+  margin-top: 20px;
+  padding: 22px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffe5a133, #a45ce033);
+  border: 1px solid #ffd77a88;
+  animation: wishPop .5s ease;
+}
+
+@keyframes wishPop {
+  from { transform: scale(.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.wish-result h3 {
+  color: #ffd77a;
+  margin-bottom: 10px;
+}
+
+.wish-result p {
+  font-size: 19px;
+  color: #fff;
+}
+
+.portal-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45px 0;
+}
+
+.portal {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #60268c 0%, #260b43 48%, #10051c 75%);
+  isolation: isolate;
+}
+
+.portal-glow {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #ffdc8d,
+    #8e50d0,
+    #ffdc8d,
+    #60268c,
+    #ffdc8d
+  );
+  filter: blur(15px);
+  opacity: .65;
+  animation: portalGlow 8s linear infinite;
+  z-index: -1;
+}
+
+.portal-ring {
+  position: absolute;
+  inset: 0;
+  border: 4px solid #f8d98c;
+  border-radius: 50%;
+  box-shadow:
+    0 0 15px #ffdc8d,
+    inset 0 0 20px #ffdc8d88,
+    0 0 45px #a45ce0;
+  animation: portalPulse 3s ease-in-out infinite;
+}
+
+.portal-number {
+  position: relative;
+  z-index: 2;
+  font-size: 58px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #ffe5a1;
+  text-shadow:
+    0 0 10px #ffd77a,
+    0 0 25px #e6b54f,
+    0 0 45px #b77aff;
+  direction: ltr;
+}
+
+.portal-text {
+  position: relative;
+  z-index: 2;
+  color: #fff0c9;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 8px;
+  direction: ltr;
+}
+
+.portal-particles {
+  position: absolute;
+  bottom: 35px;
+  color: #ffe5a1;
+  font-size: 17px;
+  animation: portalFloat 3s ease-in-out infinite;
+}
+
+@keyframes portalPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px #ffdc8d,
+                inset 0 0 20px #ffdc8d88;
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 35px #ffdc8d,
+                inset 0 0 35px #ffdc8d;
+  }
+}
+
+@keyframes portalGlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portalFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .6;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.time-box {
+  background: #ffffff12;
+  border: 1px solid #d6ae62;
+  padding: 15px 5px;
+  border-radius: 13px;
+}
+
+.time-box strong {
+  display: block;
+  color: #ffdc8d;
+  font-size: 24px;
+}
+
+.time-box span {
+  font-size: 12px;
+  color: #ddd;
+}
+
+.memory {
+  background: #ffffff0d;
+  border-right: 3px solid #e7c16d;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+  text-align: right;
+}
+
+.date-item {
+  padding: 12px;
+  border-bottom: 1px solid #ffffff20;
+}
+
+footer {
+  text-align: center;
+  color: #cdbbd9;
+  padding: 30px 0 10px;
+  font-size: 13px;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.star {
+  position: absolute;
+  color: #ffe8a5;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: .2;
+    transform: scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media(max-width: 420px) {
+  .countdown {
+    gap: 5px;
+  }
+
+  .time-box {
+    padding: 12px 2px;
+  }
+
+  .time-box strong {
+    font-size: 20px;
+  }
+
+  .portal {
+    width: 230px;
+    height: 230px;
+  }
+
+  .portal-number {
+    font-size: 49px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+  <div class="card" id="login">
+    <h1>✨ هدية صغيرة ليك ✨</h1>
+    <p>قبل ما تدخل، فيه سؤال صغير...</p>
+    <p>اكتب اسمك وكلمة السر عشان تفتح هديتك ❤️</p>
+
+    <form id="passwordForm">
+      <input
+        id="userNameInput"
+        type="text"
+        placeholder="اكتب اسمك هنا 😊"
+        autocomplete="off"
+      >
+      <input
+        id="password"
+        type="password"
+        placeholder="اكتب كلمة السر هنا"
+        autocomplete="off"
+        required
+      >
+
+      <button type="submit">افتح الهدية 🎁</button>
+    </form>
+
+    <p id="error"></p>
+    <p style="font-size:13px;color:#cdbbd9;margin-top:10px">تلميح: كلمة السر هي 2027 😉</p>
+  </div>
+
+  <div id="mainContent">
+
+    <div class="card">
+      <h1>✨ سنة جديدة سعيدة يا <span class="user-name">صديقي</span> ✨</h1>
+
+      <p>
+        كل سنة وأنت بخير يا <span class="user-name">صديقي</span>، ويا رب تكون سنة مليانة
+        فرحة ونجاح وذكريات حلوة.
+      </p>
+
+      <div class="portal-container">
+        <div class="portal">
+
+          <div class="portal-glow"></div>
+          <div class="portal-ring"></div>
+
+          <div class="portal-number">2027</div>
+
+          <div class="portal-text">
+            A NEW BEGINNING
+          </div>
+
+          <div class="portal-particles">
+            ✦　✧　✦　✧　✦
+          </div>
+
+        </div>
+      </div>
+
+      <h2>Welcome to 2027 ✨</h2>
+
+      <p>
+        بداية جديدة، وأمنيات جديدة، وفرص أجمل.
+      </p>
+    </div>
+
+    <div class="card section">
+      <h2>⏳ العد التنازلي للسنة الجديدة</h2>
+
+      <p id="counterTitle">
+        الوقت المتبقي حتى بداية 2027
+      </p>
+
+      <div class="countdown">
+
+        <div class="time-box">
+          <strong id="days">0</strong>
+          <span>يوم</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="hours">0</strong>
+          <span>ساعة</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="minutes">0</strong>
+          <span>دقيقة</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="seconds">0</strong>
+          <span>ثانية</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card section">
+      <h2>💌 رسالة السنة الجديدة</h2>
+
+      <p>
+        أتمنى لك يا <span class="user-name">صديقي</span> سنة مليانة لحظات تستاهل تتحفظ في الذاكرة،
+        وأيام أحلى من اللي فاتت، ونجاحات تفتخر بيها.
+        خليك دايمًا عندك أمل، وافتكر إن كل بداية جديدة
+        فرصة إنك تعمل حاجة أفضل.
+      </p>
+
+      <p style="color:#ffd77a;margin-top:15px">
+        كل سنة وأنت بخير يا <span class="user-name">صديقي</span> ❤️
+      </p>
+    </div>
+
+    <div class="card section">
+      <h2>📸 صندوق الذكريات</h2>
+
+      <div class="memory">
+        ✨ ذكرى جميلة تستحق إننا نفتكرها.
+      </div>
+
+      <div class="memory">
+        🌟 لحظات بسيطة لكنها بتفضل في القلب.
+      </div>
+
+      <div class="memory">
+        🎁 والأجمل لسه جاي بإذن الله.
+      </div>
+    </div>
+
+    <div class="card section">
+      <h2>🎯 أمنيات السنة الجديدة</h2>
+
+      <div class="memory">
+        📚 نجاح وتفوق في الدراسة.
+      </div>
+
+      <div class="memory">
+        💻 تعلم مهارات جديدة وتحقيق أهداف.
+      </div>
+
+      <div class="memory">
+        ❤️ صحة وراحة بال وسعادة.
+      </div>
+    </div>
+
+    <div class="card section">
+      <h2>📅 بداية عام جديد</h2>
+
+      <div class="date-item">
+        31 ديسمبر 2026 — وداعًا لعام مضى.
+      </div>
+
+      <div class="date-item">
+        1 يناير 2027 — بداية سنة جديدة.
+      </div>
+
+      <div class="date-item">
+        365 يومًا — فرصة لصناعة ذكريات جديدة.
+      </div>
+    </div>
+
+    <div class="card section">
+      <h2>🌠 اكتب أمنيتك لـ 2027</h2>
+      <p>نفسك في ايه السنة دي؟ اكتبها هنا وسيبها على ربنا ❤️</p>
+
+      <textarea id="wishInput" rows="3" placeholder="اكتب أمنيتك هنا... مثال: نفسي أنجح وافرح أهلي"></textarea>
+      <button type="button" id="saveWishBtn">احفظ أمنيتي ✨</button>
+
+      <div class="wish-result" id="wishResult">
+        <h3>🌟 أمنية <span class="user-name">صديقي</span> في 2027</h3>
+        <p id="wishText"></p>
+        <p style="font-size:14px;color:#ffd77a;margin-top:12px">إن شاء الله تتحقق ❤️ خدها سكرين شوت واحتفظ بيها</p>
+        <button type="button" id="againWishBtn" style="margin-top:12px;background:#ffffff1a;color:#ffd77a;border:1px solid #ffd77a55">اكتب أمنية تانية</button>
+      </div>
+    </div>
+
+    <div class="card section">
+      <h2>🌠 كلمة أخيرة</h2>
+
+      <p>
+        لا تنتظر السنة الجديدة عشان تبدأ من جديد يا <span class="user-name">صديقي</span>،
+        ابدأ كل يوم وكأنه فرصة جديدة.
+      </p>
+
+      <div style="font-size:35px;margin-top:15px">
+        ✨❤️✨
+      </div>
+    </div>
+
+    <div class="card section">
+      <h2>💌 عجبتك الهدية؟</h2>
+      <p>ابعتها لحد بتحبه وخليه يفرح زي ما فرحت ❤️</p>
+
+      <a id="whatsappShare" class="share-btn" href="#" target="_blank">
+        ابعتها واتساب 💚
+      </a>
+
+      <button type="button" class="copy-btn" id="copyBtn">انسخ اللينك 🔗</button>
+      <p id="copyMsg"></p>
+    </div>
+
+    <footer>
+      Made with ❤️ for a special new year — 2027
+    </footer>
+
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const CONFIG = {
+    password: "2027",
+    targetDate: new Date("2027-01-01T00:00:00+02:00")
+  };
+
+  function getSiteLink() {
+    return window.location.href.split("?")[0].split("#")[0];
+  }
+
+  const $ = id => document.getElementById(id);
+
+  const stars = $("stars");
+
+  for (let i = 0; i < 45; i++) {
+    const star = document.createElement("span");
+
+    star.className = "star";
+    star.textContent = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (8 + Math.random() * 13) + "px";
+    star.style.animationDelay = Math.random() * 2 + "s";
+
+    stars.appendChild(star);
+  }
+
+  function launchFireworks() {
+    const colors = ['#ffd77a', '#a45ce0', '#ff6b9d', '#25D366', '#ffffff'];
+    const duration = 3500;
+    const end = Date.now() + duration;
+
+    (function frame() {
+      confetti({
+        particleCount: 6,
+        angle: 60,
+        spread: 60,
+        origin: { x: 0, y: 0.7 },
+        colors: colors
+      });
+      confetti({
+        particleCount: 6,
+        angle: 120,
+        spread: 60,
+        origin: { x: 1, y: 0.7 },
+        colors: colors
+      });
+      if (Date.now() < end) {
+        requestAnimationFrame(frame);
+      }
+    })();
+
+    setTimeout(() => {
+      confetti({
+        particleCount: 180,
+        spread: 100,
+        origin: { y: 0.4 },
+        colors: colors,
+        scalar: 1.2
+      });
+    }, 300);
+  }
+
+  $("passwordForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const typed = $("password").value.trim();
+    let userName = $("userNameInput").value.trim();
+
+    if (!userName) userName = "صديقي";
+
+    if (typed === CONFIG.password) {
+
+      $("error").textContent = "";
+
+      document.querySelectorAll(".user-name").forEach(el => {
+        el.textContent = userName;
+      });
+
+      const shareText = "جبتلك هدية السنة الجديدة 🎁✨ افتحها وقولي رأيك ❤️ كلمة السر هي 2027 😉\n" + getSiteLink();
+      $("whatsappShare").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+      $("login").style.display = "none";
+      $("mainContent").style.display = "block";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      updateCounter();
+      launchFireworks();
+
+    } else {
+
+      $("error").textContent =
+        "كلمة السر غير صحيحة، حاول مرة تانية.";
+
+      $("password").value = "";
+      $("password").focus();
+
+    }
+  });
+
+  $("saveWishBtn").addEventListener("click", function() {
+    const wish = $("wishInput").value.trim();
+    if (!wish) {
+      alert("اكتب أمنيتك الأول 😊");
+      return;
+    }
+    $("wishText").textContent = "“ " + wish + " ”";
+    $("wishResult").style.display = "block";
+    $("wishResult").scrollIntoView({ behavior: "smooth", block: "center" });
+    confetti({ particleCount: 80, spread: 80, origin: { y: 0.7 }, colors: ['#ffd77a','#a45ce0','#ff6b9d'] });
+  });
+
+  $("againWishBtn").addEventListener("click", function() {
+    $("wishInput").value = "";
+    $("wishResult").style.display = "none";
+    $("wishInput").focus();
+  });
+
+  $("copyBtn").addEventListener("click", async function() {
+    const link = getSiteLink();
+    try {
+      await navigator.clipboard.writeText(link);
+      $("copyMsg").textContent = "تم النسخ! ابعته لأي حد بتحبه ✅";
+    } catch(e) {
+      $("copyMsg").textContent = "انسخ اللينك ده: " + link;
+    }
+    setTimeout(() => { $("copyMsg").textContent = ""; }, 3000);
+  });
+
+  function updateCounter() {
+
+    const now = new Date();
+
+    const difference =
+      CONFIG.targetDate.getTime() - now.getTime();
+
+    if (difference <= 0) {
+
+      $("counterTitle").textContent =
+        "🎉 كل سنة وأنت بخير! دخلنا سنة 2027";
+
+      $("days").textContent = "0";
+      $("hours").textContent = "0";
+      $("minutes").textContent = "0";
+      $("seconds").textContent = "0";
+
+      return;
+    }
+
+    const days = Math.floor(
+      difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+      (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+      (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+      (difference / 1000) % 60
+    );
+
+    $("days").textContent = days;
+    $("hours").textContent = hours;
+    $("minutes").textContent = minutes;
+    $("seconds").textContent = seconds;
+  }
+
+  updateCounter();
+
+  setInterval(updateCounter, 1000);
+
+})();
+</script>
+
+</body>
+</html>
